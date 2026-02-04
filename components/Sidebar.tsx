@@ -26,17 +26,28 @@ const Sidebar: React.FC<SidebarProps> = ({
   onToggleTheme
 }) => {
   return (
-    <aside 
-      className={`
-        fixed inset-y-0 left-0 z-40 w-72 bg-muted border-r border-border transition-transform duration-300 ease-in-out lg:relative lg:translate-x-0
-        ${isOpen ? 'translate-x-0' : '-translate-x-full'}
-      `}
-    >
+    <>
+      {/* Mobile Overlay */}
+      <div 
+        className={`
+          fixed inset-0 z-40 bg-black/50 transition-opacity duration-300 lg:hidden
+          ${isOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}
+        `}
+        onClick={onToggle}
+        aria-hidden="true"
+      />
+      
+      <aside 
+        className={`
+          fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] bg-muted border-r border-border transition-transform duration-300 ease-in-out lg:relative lg:translate-x-0
+          ${isOpen ? 'translate-x-0' : '-translate-x-full'}
+        `}
+      >
       <div className="flex flex-col h-full p-4">
         {/* New Chat Button */}
         <button
           onClick={onNewChat}
-          className="flex items-center justify-start gap-3 w-full p-3 mb-6 rounded-lg border border-border hover:bg-accent transition-colors duration-200"
+          className="flex items-center justify-start gap-3 w-full p-3 mb-6 rounded-lg border border-border hover:bg-accent transition-colors duration-200 hover:bg-gray-100/50"
         >
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
           <span className="font-medium">New Chat</span>
@@ -95,6 +106,7 @@ const Sidebar: React.FC<SidebarProps> = ({
         </div>
       </div>
     </aside>
+    </>
   );
 };
 

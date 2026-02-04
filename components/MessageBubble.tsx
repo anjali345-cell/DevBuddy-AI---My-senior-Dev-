@@ -36,7 +36,7 @@ const MessageBubble: React.FC<MessageBubbleProps> = ({ message }) => {
         
         <div 
           className={`
-            prose prose-sm md:prose-base dark:prose-invert max-w-none leading-relaxed
+            prose prose-sm md:prose-base dark:prose-invert max-w-none leading-relaxed break-words
             ${isAssistant ? 'bg-muted/30 p-4 rounded-2xl' : 'bg-primary/5 p-4 rounded-2xl'}
           `}
         >

@@ -141,7 +141,7 @@ const App: React.FC = () => {
   const activeChat = chats.find(c => c.id === activeChatId);
 
   return (
-    <div className="flex h-screen w-full bg-background overflow-hidden text-foreground">
+    <div className="flex h-screen h-[100dvh] w-full bg-background overflow-hidden text-foreground">
       <Sidebar 
         chats={chats}
         activeChatId={activeChatId}

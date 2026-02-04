@@ -33,7 +33,7 @@ const ChatInput: React.FC<ChatInputProps> = ({ onSendMessage, isLoading }) => {
   }, [text]);
 
   return (
-    <div className="p-4 md:p-8 bg-gradient-to-t from-background via-background to-transparent">
+    <div className="p-3 md:p-8 bg-gradient-to-t from-background via-background to-transparent">
       <div className="max-w-4xl mx-auto relative group">
         <textarea
           ref={textareaRef}
