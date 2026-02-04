@@ -1,0 +1,9 @@
+
+{
+  "name": "DevBuddy AI Chatbot",
+  "description": "A production-ready AI chatbot designed for developers, powered by Gemini 3. It features chat history, markdown support, and a responsive dark/light UI.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
